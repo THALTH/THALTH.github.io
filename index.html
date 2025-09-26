@@ -108,7 +108,7 @@
         /* حالة الكتب غير المتوفرة */
         .book-card.unavailable {
             opacity: 0.6;
-            pointer-events: none; /* لمنع الضغط عليها إذا أردت */
+            /* pointer-events: none; لإلغاء الضغط عليها إذا أردت */
             border-color: #ccc;
         }
         .book-card.unavailable h3 {
@@ -122,14 +122,14 @@
             padding: 50px 0;
             min-height: 80vh; 
             background-color: var(--secondary-color);
-            position: relative; /* لتحديد موقع الروابط الداخلية */
-            scroll-margin-top: 50px; /* لتجنب التداخل مع الهيدر الثابت لو كان موجوداً */
+            position: relative; 
+            scroll-margin-top: 50px; 
         }
 
         /* عند الضغط على الرابط في الصفحة الرئيسية، يتم الانتقال إلى الـ hash في العنوان (#arabic-part1 مثلاً) 
            وهذا التنسيق يجعله مرئياً */
         .book-info:target {
-            display: flex; /* نغير العرض إلى فليكس لتنسيق المحتوى الداخلي */
+            display: flex; 
             flex-direction: column;
             align-items: center;
         }
@@ -270,12 +270,12 @@
         <h2>اختر الكتاب الذي تريد تحميله</h2>
         <section class="books-grid">
             <a href="#arabic-part1" class="book-card appearance-animation">
-                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-002417.png" alt="غلاف اللغة العربية الجزء الأول">
+                <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421221720324440195/Screenshot_-.jpg?ex=68d83f5f&is=68d6eddf&hm=9df20d3d969a610fdb3383a96a888fc3c9643f3bba7ffb4e128b1e1d9d0d756a&" alt="غلاف اللغة العربية الجزء الأول">
                 <h3>اللغة العربية (ج1)</h3>
             </a>
 
             <a href="#arabic-part2" class="book-card appearance-animation">
-                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-002708.png" alt="غلاف اللغة العربية الجزء الثاني">
+                <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222740748406885/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=9e767217febbd510873851ef7f6a8d6fc16b2fe906b549bfe89962985a5625ce&" alt="غلاف اللغة العربية الجزء الثاني">
                 <h3>اللغة العربية (ج2)</h3>
             </a>
 
@@ -285,32 +285,32 @@
             </a>
 
             <a href="#islamic" class="book-card appearance-animation">
-                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-000707.png" alt="غلاف كتاب إسلامية">
+                <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222741180158034/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=ae158650dd4f9de2b065b20228dc9939db021b4b3cee4e7dc1f9a15423d4284b&" alt="غلاف كتاب إسلامية">
                 <h3>كتاب إسلامية</h3>
             </a>
 
             <a href="#math" class="book-card unavailable appearance-animation">
-                <img src="https://iraqedu.net/wp-content/uploads/Screenshot_1-36.png" alt="غلاف كتاب رياضيات">
-                <h3>كتاب رياضيات **(قريباً)**</h3>
+                <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222741520023602/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=351da60967dbe919a9fbd19b343c544241b6a89f60c48161f3a8c56f31515d63&" alt="غلاف كتاب رياضيات">
+                <h3>كتاب رياضيات</h3>
             </a>
 
             <a href="#social" class="book-card appearance-animation">
-                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-003503.png" alt="غلاف كتاب اجتماعيات">
+                <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222741847052419/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=8ed9996909bc29cafbeec58e024d7fe9cd1d6f5ea8d418b0c3aaddd6e48820b6&" alt="غلاف كتاب اجتماعيات">
                 <h3>كتاب اجتماعيات</h3>
             </a>
 
             <a href="#biology" class="book-card unavailable appearance-animation">
-                <img src="https://iraqedu.net/wp-content/uploads/Screenshot_3-4.png" alt="غلاف كتاب أحياء">
-                <h3>كتاب أحياء **(قريباً)**</h3>
+                <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222742241575022/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=461f68a1313e4cbd38b22260077249ad84f2f9a83dfdc5fa2588ce194521376b&" alt="غلاف كتاب أحياء">
+                <h3>كتاب أحياء</h3>
             </a>
 
             <a href="#physics" class="book-card appearance-animation">
-                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-001138.png" alt="غلاف كتاب الفيزياء">
+                <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222742706880633/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=c0c8087845e79ba9f4808af45d849af23451671d50c27fef26af05150f75224f&" alt="غلاف كتاب الفيزياء">
                 <h3>كتاب الفيزياء</h3>
             </a>
 
             <a href="#chemistry" class="book-card appearance-animation">
-                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-003040.png" alt="غلاف كتاب كيمياء">
+                <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222743097081866/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=cf9864c774d87304d0b40f3c7feb356cee1baf4c952df91a97102840a2238866&" alt="غلاف كتاب كيمياء">
                 <h3>كتاب كيمياء</h3>
             </a>
 
@@ -323,7 +323,7 @@
             <div class="info-content">
                 <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
                 <div class="cover-image">
-                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-002417.png" alt="غلاف اللغة العربية الجزء الأول">
+                    <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421221720324440195/Screenshot_-.jpg?ex=68d83f5f&is=68d6eddf&hm=9df20d3d969a610fdb3383a96a888fc3c9643f3bba7ffb4e128b1e1d9d0d756a&" alt="غلاف اللغة العربية الجزء الأول">
                 </div>
                 <div class="details">
                     <h3>اللغة العربية (الجزء الأول)</h3>
@@ -337,7 +337,7 @@
             <div class="info-content">
                 <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
                 <div class="cover-image">
-                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-002708.png" alt="غلاف اللغة العربية الجزء الثاني">
+                    <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222740748406885/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=9e767217febbd510873851ef7f6a8d6fc16b2fe906b549bfe89962985a5625ce&" alt="غلاف اللغة العربية الجزء الثاني">
                 </div>
                 <div class="details">
                     <h3>اللغة العربية (الجزء الثاني)</h3>
@@ -351,7 +351,7 @@
             <div class="info-content">
                 <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
                 <div class="cover-image">
-                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-000707.png" alt="غلاف كتاب إسلامية">
+                    <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222741180158034/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=ae158650dd4f9de2b065b20228dc9939db021b4b3cee4e7dc1f9a15423d4284b&" alt="غلاف كتاب إسلامية">
                 </div>
                 <div class="details">
                     <h3>كتاب إسلامية</h3>
@@ -365,7 +365,7 @@
             <div class="info-content">
                 <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
                 <div class="cover-image">
-                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-003503.png" alt="غلاف كتاب اجتماعيات">
+                    <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222741847052419/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=8ed9996909bc29cafbeec58e024d7fe9cd1d6f5ea8d418b0c3aaddd6e48820b6&" alt="غلاف كتاب اجتماعيات">
                 </div>
                 <div class="details">
                     <h3>كتاب اجتماعيات</h3>
@@ -379,7 +379,7 @@
             <div class="info-content">
                 <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
                 <div class="cover-image">
-                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-001138.png" alt="غلاف كتاب الفيزياء">
+                    <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222742706880633/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=c0c8087845e79ba9f4808af45d849af23451671d50c27fef26af05150f75224f&" alt="غلاف كتاب الفيزياء">
                 </div>
                 <div class="details">
                     <h3>كتاب الفيزياء</h3>
@@ -393,7 +393,7 @@
             <div class="info-content">
                 <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
                 <div class="cover-image">
-                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-003040.png" alt="غلاف كتاب كيمياء">
+                    <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222743097081866/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=cf9864c774d87304d0b40f3c7feb356cee1baf4c952df91a97102840a2238866&" alt="غلاف كتاب كيمياء">
                 </div>
                 <div class="details">
                     <h3>كتاب كيمياء</h3>
@@ -421,7 +421,7 @@
             <div class="info-content">
                 <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
                 <div class="cover-image">
-                    <img src="https://iraqedu.net/wp-content/uploads/Screenshot_1-36.png" alt="غلاف كتاب رياضيات">
+                    <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222741520023602/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=351da60967dbe919a9fbd19b343c544241b6a89f60c48161f3a8c56f31515d63&" alt="غلاف كتاب رياضيات">
                 </div>
                 <div class="details">
                     <h3>كتاب رياضيات</h3>
@@ -435,7 +435,7 @@
             <div class="info-content">
                 <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
                 <div class="cover-image">
-                    <img src="https://iraqedu.net/wp-content/uploads/Screenshot_3-4.png" alt="غلاف كتاب أحياء">
+                    <img src="https://cdn.discordapp.com/attachments/1410679561842327592/1421222742241575022/Screenshot_-.jpg?ex=68d84052&is=68d6eed2&hm=461f68a1313e4cbd38b22260077249ad84f2f9a83dfdc5fa2588ce194521376b&" alt="غلاف كتاب أحياء">
                 </div>
                 <div class="details">
                     <h3>كتاب أحياء</h3>
