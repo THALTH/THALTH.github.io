@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع تحميل الكتب الدراسية</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. التنسيقات العامة والخط */
+        :root {
+            --primary-color: #000; /* اللون الأسود */
+            --secondary-color: #FFF; /* اللون الأبيض (الطاغي) */
+            --hover-color: #333; /* لون التمرير */
+            --link-color: #007bff; /* لون الروابط */
+            --link-hover-color: #0056b3;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif; /* استخدام خط عربي حديث */
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            text-align: right;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--link-color);
+            transition: color var(--transition-speed);
+        }
+
+        a:hover {
+            color: var(--link-hover-color);
+        }
+
+        /* 2. الهيدر */
+        header {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        /* 3. شبكة عرض الكتب (الصفحة الرئيسية) */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* تصميم متجاوب (Responsive) */
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .book-card {
+            display: block;
+            background-color: var(--secondary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed);
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px); /* رفع البطاقة عند التمرير */
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            background-color: #f5f5f5; /* لون خفيف جداً عند التمرير */
+        }
+
+        .book-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+            aspect-ratio: 3/4; /* لتثبيت نسبة أبعاد الصورة */
+            object-fit: cover;
+        }
+
+        .book-card h3 {
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        /* حالة الكتب غير المتوفرة */
+        .book-card.unavailable {
+            opacity: 0.6;
+            pointer-events: none; /* لمنع الضغط عليها إذا أردت */
+            border-color: #ccc;
+        }
+        .book-card.unavailable h3 {
+            color: var(--primary-color);
+        }
+
+        /* 4. قسم تفاصيل الكتاب */
+        /* إخفاء جميع أقسام تفاصيل الكتب افتراضياً */
+        .book-info {
+            display: none;
+            padding: 50px 0;
+            min-height: 80vh; 
+            background-color: var(--secondary-color);
+            position: relative; /* لتحديد موقع الروابط الداخلية */
+            scroll-margin-top: 50px; /* لتجنب التداخل مع الهيدر الثابت لو كان موجوداً */
+        }
+
+        /* عند الضغط على الرابط في الصفحة الرئيسية، يتم الانتقال إلى الـ hash في العنوان (#arabic-part1 مثلاً) 
+           وهذا التنسيق يجعله مرئياً */
+        .book-info:target {
+            display: flex; /* نغير العرض إلى فليكس لتنسيق المحتوى الداخلي */
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .book-info .info-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .book-info .cover-image img {
+            max-width: 250px;
+            width: 100%;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .book-info .details {
+            max-width: 600px;
+        }
+
+        .book-info .details h3 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .book-info .details p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: block;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all var(--transition-speed);
+        }
+
+        .back-link:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        /* 5. زر التحميل (Download Button) - مع Animation for pressing */
+        .download-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 15px 30px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: background-color var(--transition-speed), transform 0.1s, box-shadow var(--transition-speed);
+            font-weight: 700;
+        }
+
+        /* تأثير الضغط (Animation for pressing buttons) */
+        .download-button:active {
+            background-color: var(--hover-color);
+            transform: translateY(2px); /* ينزل قليلاً ليشعر المستخدم بالضغط */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .download-button:hover {
+            background-color: var(--hover-color);
+        }
+
+        .unavailable-section .error-message {
+            color: red;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* 6. الـ Animation for appearing (تأثير الظهور التدريجي) */
+        /* نستخدم Keyframes لتعريف الحركة */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* تطبيق الـ Animation على كروت الكتب */
+        .book-card.appearance-animation {
+            opacity: 0; /* يبدأ مخفياً */
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* تطبيق تأخير لتظهر الكروت بتتابع جميل */
+        .books-grid .book-card:nth-child(1) { animation-delay: 0.1s; }
+        .books-grid .book-card:nth-child(2) { animation-delay: 0.2s; }
+        .books-grid .book-card:nth-child(3) { animation-delay: 0.3s; }
+        .books-grid .book-card:nth-child(4) { animation-delay: 0.4s; }
+        .books-grid .book-card:nth-child(5) { animation-delay: 0.5s; }
+        .books-grid .book-card:nth-child(6) { animation-delay: 0.6s; }
+        .books-grid .book-card:nth-child(7) { animation-delay: 0.7s; }
+        .books-grid .book-card:nth-child(8) { animation-delay: 0.8s; }
+        .books-grid .book-card:nth-child(9) { animation-delay: 0.9s; }
+        
+        /* تنسيق للخطوط على شاشات أصغر */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5em;
+            }
+            .book-info .details h3 {
+                font-size: 2em;
+            }
+            .download-button {
+                padding: 12px 25px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+    </head>
+<body>
+
+    <header>
+        <h1>مكتبة كتب الصف الثالث المتوسط</h1>
+    </header>
+
+    <main id="home-sections" class="container">
+        <h2>اختر الكتاب الذي تريد تحميله</h2>
+        <section class="books-grid">
+            <a href="#arabic-part1" class="book-card appearance-animation">
+                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-002417.png" alt="غلاف اللغة العربية الجزء الأول">
+                <h3>اللغة العربية (ج1)</h3>
+            </a>
+
+            <a href="#arabic-part2" class="book-card appearance-animation">
+                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-002708.png" alt="غلاف اللغة العربية الجزء الثاني">
+                <h3>اللغة العربية (ج2)</h3>
+            </a>
+
+            <a href="#english" class="book-card unavailable appearance-animation">
+                <img src="https://iraqedu.net/wp-content/uploads/2024/07/1-320.jpg.webp" alt="غلاف كتاب English">
+                <h3>كتاب English **(قريباً)**</h3>
+            </a>
+
+            <a href="#islamic" class="book-card appearance-animation">
+                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-000707.png" alt="غلاف كتاب إسلامية">
+                <h3>كتاب إسلامية</h3>
+            </a>
+
+            <a href="#math" class="book-card unavailable appearance-animation">
+                <img src="https://iraqedu.net/wp-content/uploads/Screenshot_1-36.png" alt="غلاف كتاب رياضيات">
+                <h3>كتاب رياضيات **(قريباً)**</h3>
+            </a>
+
+            <a href="#social" class="book-card appearance-animation">
+                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-003503.png" alt="غلاف كتاب اجتماعيات">
+                <h3>كتاب اجتماعيات</h3>
+            </a>
+
+            <a href="#biology" class="book-card unavailable appearance-animation">
+                <img src="https://iraqedu.net/wp-content/uploads/Screenshot_3-4.png" alt="غلاف كتاب أحياء">
+                <h3>كتاب أحياء **(قريباً)**</h3>
+            </a>
+
+            <a href="#physics" class="book-card appearance-animation">
+                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-001138.png" alt="غلاف كتاب الفيزياء">
+                <h3>كتاب الفيزياء</h3>
+            </a>
+
+            <a href="#chemistry" class="book-card appearance-animation">
+                <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-003040.png" alt="غلاف كتاب كيمياء">
+                <h3>كتاب كيمياء</h3>
+            </a>
+
+        </section>
+    </main>
+
+    <div id="book-details" class="container">
+
+        <section id="arabic-part1" class="book-info">
+            <div class="info-content">
+                <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
+                <div class="cover-image">
+                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-002417.png" alt="غلاف اللغة العربية الجزء الأول">
+                </div>
+                <div class="details">
+                    <h3>اللغة العربية (الجزء الأول)</h3>
+                    <p>**معلومات عن الكتاب:** كتاب اللغة العربية للجزء الأول من المرحلة المتوسطة. يشمل القواعد والنصوص الأدبية المقررة للفصل الدراسي الأول. النسخة المعتمدة للعام الدراسي الحالي.</p>
+                    <a href="https://www.mediafire.com/file/ojq34no2a6iw1c5/%25D8%25B9%25D8%25B1%25D8%25A8%25D9%258A.%25D8%25AB%25D8%25A7%25D9%2584%25D8%25AB.%25D9%2585%25D8%25AA%25D9%2588%25D8%25B3%25D8%25B7.%2528%25D8%25AC%25D8%25B2%25D8%25A1_%25D8%25A7%25D9%2584%25D8%25A7%25D9%2588%25D9%2584%2529.pdf/file" class="download-button" target="_blank">اضغط للتحميل (ملف PDF)</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="arabic-part2" class="book-info">
+            <div class="info-content">
+                <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
+                <div class="cover-image">
+                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-002708.png" alt="غلاف اللغة العربية الجزء الثاني">
+                </div>
+                <div class="details">
+                    <h3>اللغة العربية (الجزء الثاني)</h3>
+                    <p>**معلومات عن الكتاب:** كتاب اللغة العربية للجزء الثاني من المرحلة المتوسطة. يشمل القواعد والنصوص الأدبية المقررة للفصل الدراسي الثاني. النسخة المعتمدة.</p>
+                    <a href="https://www.mediafire.com/file/f4my4p4hff5obq5/%25D8%25B9%25D8%25B1%25D8%25A8%25D9%258A.%25D8%25AB%25D8%25A7%25D9%2584%25D8%25AB.%25D9%2585%25D8%25AA%25D9%2588%25D8%25B3%25D8%25B7.%2528%25D8%25AC%25D8%25B2%25D8%25A1_%25D8%25AB%25D8%25A7%25D9%2586%25D9%258A%2529.pdf/file" class="download-button" target="_blank">اضغط للتحميل (ملف PDF)</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="islamic" class="book-info">
+            <div class="info-content">
+                <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
+                <div class="cover-image">
+                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-000707.png" alt="غلاف كتاب إسلامية">
+                </div>
+                <div class="details">
+                    <h3>كتاب إسلامية</h3>
+                    <p>**معلومات عن الكتاب:** كتاب التربية الإسلامية للصف الثالث المتوسط. يشمل دروساً في العقيدة، الفقه، السيرة النبوية والآداب الإسلامية.</p>
+                    <a href="https://www.mediafire.com/file/wjx3a295u16xwi2/%25D8%25A7%25D8%25B3%25D9%2584%25D8%25A7%25D9%2585%25D9%258A%25D8%25A9.%25D8%25AB%25D8%25A7%25D9%2584%25D8%25AB.%25D9%2585%25D8%25AA%25D9%2588%25D8%25B3%25D8%25B7.pdf/file" class="download-button" target="_blank">اضغط للتحميل (ملف PDF)</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="social" class="book-info">
+            <div class="info-content">
+                <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
+                <div class="cover-image">
+                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-003503.png" alt="غلاف كتاب اجتماعيات">
+                </div>
+                <div class="details">
+                    <h3>كتاب اجتماعيات</h3>
+                    <p>**معلومات عن الكتاب:** كتاب الاجتماعيات (التاريخ والجغرافيا والوطنية) للصف الثالث المتوسط. يحتوي على معلومات جغرافية وتاريخية وسياسية.</p>
+                    <a href="https://www.mediafire.com/file/wywps7w8foj8d3p/%25D8%25A7%25D8%25AC%25D8%25AA%25D9%2585%25D8%25A7%25D8%25B9%25D9%258A%25D8%25A7%25D8%25AA.%25D8%25AB%25D8%25A7%25D9%2584%25D8%25AB.%25D9%2585%25D8%25AA%25D9%2588%25D8%25B3%25D8%25B7.pdf/file" class="download-button" target="_blank">اضغط للتحميل (ملف PDF)</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="physics" class="book-info">
+            <div class="info-content">
+                <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
+                <div class="cover-image">
+                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-001138.png" alt="غلاف كتاب الفيزياء">
+                </div>
+                <div class="details">
+                    <h3>كتاب الفيزياء</h3>
+                    <p>**معلومات عن الكتاب:** كتاب الفيزياء للصف الثالث المتوسط. يشمل المواضيع الأساسية في الميكانيكا، الحرارة، الكهرباء، والموجات.</p>
+                    <a href="https://www.mediafire.com/file/vhxn8cjd4a45jop/%25D9%2581%25D9%258A%25D8%25B2%25D9%258A%25D8%25A7%25D8%25A1.%25D8%25AB%25D8%25A7%25D9%2584%25D8%25AB.%25D9%2585%25D8%25AA%25D9%2588%25D8%25B3%25D8%25B7.pdf/file" class="download-button" target="_blank">اضغط للتحميل (ملف PDF)</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="chemistry" class="book-info">
+            <div class="info-content">
+                <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
+                <div class="cover-image">
+                    <img src="https://iraqedu.net/wp-content/uploads/2023/10/%D9%84%D9%82%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A9-2024-10-23-003040.png" alt="غلاف كتاب كيمياء">
+                </div>
+                <div class="details">
+                    <h3>كتاب كيمياء</h3>
+                    <p>**معلومات عن الكتاب:** كتاب الكيمياء للصف الثالث المتوسط. يشمل التركيب الذري، الجدول الدوري، والتفاعلات الكيميائية الأساسية.</p>
+                    <a href="https://www.mediafire.com/file/1dnpftizmbnt0th/%25D9%2583%25D9%258A%25D9%2585%25D9%258A%25D8%25A7%25D8%25A1.%25D8%25AB%25D8%25A7%25D9%2584%25D8%25AB.%25D9%2585%25D8%25AA%25D9%2588%25D8%25B3%25D8%25B7.pdf/file" class="download-button" target="_blank">اضغط للتحميل (ملف PDF)</a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="english" class="book-info unavailable-section">
+            <div class="info-content">
+                <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
+                <div class="cover-image">
+                    <img src="https://iraqedu.net/wp-content/uploads/2024/07/1-320.jpg.webp" alt="غلاف كتاب English">
+                </div>
+                <div class="details">
+                    <h3>كتاب English</h3>
+                    <p>**معلومات عن الكتاب:** كتاب اللغة الإنجليزية المقرر.</p>
+                    <p class="error-message">**ملف التحميل غير متوفر حالياً. يرجى مراجعتنا لاحقاً.**</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="math" class="book-info unavailable-section">
+            <div class="info-content">
+                <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
+                <div class="cover-image">
+                    <img src="https://iraqedu.net/wp-content/uploads/Screenshot_1-36.png" alt="غلاف كتاب رياضيات">
+                </div>
+                <div class="details">
+                    <h3>كتاب رياضيات</h3>
+                    <p>**معلومات عن الكتاب:** كتاب الرياضيات المقرر.</p>
+                    <p class="error-message">**ملف التحميل غير متوفر حالياً. يرجى مراجعتنا لاحقاً.**</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="biology" class="book-info unavailable-section">
+            <div class="info-content">
+                <a href="#home-sections" class="back-link">العودة للصفحة الرئيسية</a>
+                <div class="cover-image">
+                    <img src="https://iraqedu.net/wp-content/uploads/Screenshot_3-4.png" alt="غلاف كتاب أحياء">
+                </div>
+                <div class="details">
+                    <h3>كتاب أحياء</h3>
+                    <p>**معلومات عن الكتاب:** كتاب الأحياء المقرر.</p>
+                    <p class="error-message">**ملف التحميل غير متوفر حالياً. يرجى مراجعتنا لاحقاً.**</p>
+                </div>
+            </div>
+        </section>
+        
+
+    </div>
+    
+</body>
+</html>
